@@ -17,11 +17,12 @@ public class TarefaAluno {
     @JoinColumn(name = "tarefa_id", nullable = false)
     private Tarefa tarefa;
 
-    @ManyToOne
-    @JoinColumn(name = "aluno_id", nullable = false)
-    private Usuario aluno;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusTarefa status; // PENDENTE ou CONCLUIDA
+    private StatusTarefa status;
+
+    @ManyToOne
+    @JoinColumn(name = "aluno_id", nullable = false)
+    private Aluno aluno;
+
 }
